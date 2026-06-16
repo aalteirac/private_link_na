@@ -1,0 +1,29 @@
+# Snowflake CLI native app bundle output
+app/output/
+output/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Snowflake / secrets (never commit credentials)
+connections.toml
+.snowflake/
+*.pem
+*.p8
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

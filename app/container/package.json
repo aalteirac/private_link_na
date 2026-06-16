@@ -1,0 +1,14 @@
+{
+  "name": "pg-test-app",
+  "version": "1.0.0",
+  "description": "Postgres private link tester (Node + vanilla JS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0",
+    "snowflake-sdk": "^1.13.0"
+  }
+}

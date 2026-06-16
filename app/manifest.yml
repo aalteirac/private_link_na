@@ -1,0 +1,26 @@
+manifest_version: 2
+
+artifacts:
+  readme: src/readme.md
+  setup_script: src/setup.sql
+  default_streamlit: core.setup_ui
+  container_services:
+    images:
+      - /pg_private_link_db/devops/img/pg_test_app:latest
+
+configuration:
+  log_level: DEBUG
+  trace_level: ALWAYS
+
+lifecycle_callbacks:
+  version_initializer: core.version_init
+
+privileges:
+  - CREATE COMPUTE POOL:
+      description: "Create compute pool for the SPCS service"
+  - CREATE WAREHOUSE:
+      description: "Create a warehouse for the container to read its config table"
+  - BIND SERVICE ENDPOINT:
+      description: "Expose the container UI endpoint"
+  - CREATE EXTERNAL ACCESS INTEGRATION:
+      description: "Create an EAI to reach the Postgres instance entered by the user"

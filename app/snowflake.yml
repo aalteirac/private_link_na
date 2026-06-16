@@ -1,0 +1,22 @@
+definition_version: 2
+
+entities:
+  pkg:
+    type: application package
+    identifier: pg_private_link_test_pkg
+    manifest: manifest.yml
+    artifacts:
+      - src/*
+      - manifest.yml
+    meta:
+      role: accountadmin
+      warehouse: DEMO_WH
+
+  app:
+    type: application
+    identifier: pg_private_link_test
+    from:
+      target: pkg
+    meta:
+      role: accountadmin
+      warehouse: DEMO_WH
